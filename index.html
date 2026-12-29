@@ -1,110 +1,82 @@
-
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Drama Studio</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Drama Studio - Prompt Builder</title>
 <style>
-body {
-  font-family: sans-serif;
-  background: #f2f4f8;
-  padding: 25px;
-}
-main {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-}
-h1 { color: #283c63; }
-label { display: block; margin-top: 15px; }
-input, select, textarea, button {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin-top: 7px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  background: #284b8f;
-  color: white;
-  cursor: pointer;
-  margin-top: 20px;
-}
-#result {
-  min-height: 150px;
-  background: #f5f5f5;
-}
-</style>
-</head>
-<body>
-<main>
-<h1>AI Drama Studio</h1>
-<p>เครื่องมือสร้าง Prompt ละคร AI</p>
-
-<label>ชื่อเรื่องละคร</label>
-<input id="story" placeholder="เช่น ลูกสะใภ้หัวใจแกร่ง">
-
-<label>แนวละคร</label>
-<select id="genre">
-<option>ดราม่าครอบครัว</option>
-<option>อีสานหลอน</option>
-<option>ชีวิตชนบท</option>
-<option>ตลกอีสาน</option>
-</select>
-
-<label>ตัวละครหลัก</label>
-<input id="character" placeholder="เช่น ลำดวน">
-
-<label>สถานที่</label>
-<input id="place" placeholder="เช่น บ้านไม้กลางหมู่บ้าน">
-
-<button onclick="generate()">สร้าง Prompt</button>
-
-<label>ผลลัพธ์ Prompt</label>
-<textarea id="result" rows="9" readonly></textarea>
-
-<button onclick="copyPrompt()">คัดลอก Prompt</button>
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#f2f4f8;color:#202b3c;font-family:Tahoma,Arial,sans-serif}
+main{max-width:850px;margin:auto;background:#fff;padding:26px;border-radius:16px;box-shadow:0 5px 24px #183b7012}
+h1{color:#244b86;margin:0 0 6px}p{color:#657187;line-height:1.6}.tag{display:inline-block;background:#e8f5ef;color:#16734f;border-radius:20px;padding:5px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:15px Tahoma,Arial,sans-serif}
+textarea{min-height:90px;line-height:1.6;resize:vertical}button{border:0;border-radius:9px;padding:13px 18px;background:#284f8d;color:white;font-size:15px;cursor:pointer;margin:16px 8px 0 0}
+button.secondary{background:#e8eef7;color:#244b86}.result{white-space:pre-wrap;background:#f7f9fc;border:1px solid #dbe3ee;border-radius:10px;padding:16px;line-height:1.75;min-height:180px;overflow-wrap:anywhere}
+.note{font-size:12px;background:#fff7e6;padding:12px;border-radius:8px;color:#765a20;margin-top:16px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:18px}}
+</style></head><body><main>
+<span class="tag">เครื่องมือสร้าง Prompt รุ่นทดลอง</span>
+<h1>AI Drama Studio</h1><p>กรอกข้อมูลฉาก แล้วสร้าง Prompt ที่มีรายละเอียดสำหรับนำไปปรับใช้กับ Google Flow OmniFlash</p>
+<div class="grid">
+<div><label>ชื่อเรื่องละคร</label><input id="story" placeholder="เช่น ลูกสะใภ้หัวใจแกร่ง"></div>
+<div><label>แนวละคร</label><select id="genre"><option>ดราม่าครอบครัวชนบทอีสาน</option><option>อีสานหลอน</option><option>ชีวิตชนบท</option><option>ตลกอีสาน</option><option>รักและความสัมพันธ์</option></select></div>
+<div><label>ตอนที่ (EP)</label><input id="ep" value="1"></div>
+<div><label>ฉากที่</label><input id="scene" value="1"></div>
+</div>
+<label>ตัวละครในฉาก พร้อมรูปลักษณ์และเสื้อผ้าประจำ</label><textarea id="characters" placeholder="เช่น ลำดวน: หญิงไทยวัย 30 ปี ผมดำยาว สวมเสื้อ... สมชาย: ชายไทยวัย..."></textarea>
+<label>สถานที่และบรรยากาศ</label><textarea id="place" placeholder="เช่น ใต้ถุนบ้านไม้ชนบทอีสานช่วงเย็น มีแคร่ไม้และ..."></textarea>
+<label>เหตุการณ์และการกระทำในฉาก</label><textarea id="action" placeholder="ระบุว่าใครทำอะไร เคลื่อนไหวอย่างไร ใครเผชิญหน้ากับใคร และอารมณ์ของแต่ละคน"></textarea>
+<label>บทพูดภาษาไทย</label><textarea id="dialogue" placeholder="ลำดวน: ...&#10;แม่ผัว: ..."></textarea>
+<div class="grid">
+<div><label>อารมณ์และการแสดง</label><input id="emotion" placeholder="เช่น โกรธ อัดอั้น น้ำเสียงสั่น"></div>
+<div><label>กล้องและภาพ</label><input id="camera" placeholder="เช่น medium shot ค่อย ๆ เคลื่อนเข้า"></div>
+</div>
+<label>เสียงและบรรยากาศ</label><input id="sound" placeholder="เช่น เสียงลม เสียงไก่ เสียงพื้นบ้าน ไม่มีดนตรีกลบคำพูด">
+<label>ข้อกำหนดล็อกความต่อเนื่อง / สิ่งที่ห้ามมี</label><textarea id="lock" placeholder="คงหน้าตา เสื้อผ้า อายุ และเสียงตัวละครให้เหมือนเดิมตลอดฉาก ไม่มีคำบรรยาย ไม่มีข้อความบนจอ ไม่มีโลโก้"></textarea>
+<button onclick="generate()">สร้าง Prompt ฉบับละเอียด</button><button class="secondary" onclick="copyPrompt()">คัดลอก Prompt</button>
+<label>ผลลัพธ์ Prompt</label><div class="result" id="result">Prompt ที่สร้างจะแสดงตรงนี้</div>
+<div class="note">ข้อควรรู้: รุ่นนี้เป็น Prompt Builder ที่นำข้อมูลของคุณมาจัดโครงสร้างอย่างละเอียด ยังไม่ได้เชื่อมต่อโมเดล AI ผ่าน API จึงไม่คิดเนื้อเรื่องใหม่หรือวิเคราะห์บทแทนคุณโดยอัตโนมัติ</div>
 </main>
-
 <script>
-function generate() {
-  const story = document.getElementById('story').value;
-  const genre = document.getElementById('genre').value;
-  const character = document.getElementById('character').value;
-  const place = document.getElementById('place').value;
-
-  if (!story || !character || !place) {
-    alert('กรุณากรอกข้อมูลให้ครบ');
-    return;
-  }
-
-  document.getElementById('result').value =
-`ชื่อเรื่อง: ${story}
-แนวละคร: ${genre}
-ตัวละครหลัก: ${character}
-สถานที่: ${place}
-
-สร้างฉากละคร AI ความยาว 10 วินาที
-เน้นการแสดงที่สมจริง
-บทสนทนากระชับและชัดเจน
-รักษาความต่อเนื่องของตัวละคร`;
+function v(id){return document.getElementById(id).value.trim()}
+function generate(){
+const required=[['story','ชื่อเรื่อง'],['characters','ตัวละคร'],['place','สถานที่'],['action','เหตุการณ์และการกระทำ'],['dialogue','บทพูด']];
+const missing=required.filter(x=>!v(x[0])).map(x=>x[1]);
+if(missing.length){alert('กรุณากรอกข้อมูลต่อไปนี้: '+missing.join(', '));return}
+const text=[
+'MASTER VIDEO PROMPT — AI DRAMA STUDIO',
+'ชื่อเรื่อง: '+v('story'),
+'แนวเรื่อง: '+v('genre'),
+'ตอนที่: EP '+(v('ep')||'1')+' | ฉากที่: '+(v('scene')||'1'),
+'รูปแบบวิดีโอ: ฉากละครต่อเนื่อง ความยาว 10 วินาที ภาพแนวนอนหรือแนวตั้งตามการตั้งค่าของผู้สร้าง',
+'',
+'1. ตัวละครและ CHARACTER LOCK',
+v('characters'),
+'คงรูปลักษณ์ ใบหน้า ทรงผม รูปร่าง อายุโดยประมาณ และเครื่องแต่งกายของตัวละครแต่ละคนให้ตรงตามรายละเอียด ห้ามสลับหรือเปลี่ยนตัวละครระหว่างฉาก',
+'',
+'2. สถานที่และบรรยากาศ',
+v('place'),
+'รักษาองค์ประกอบของสถานที่และทิศทางแสงให้สอดคล้องกับเหตุการณ์',
+'',
+'3. เหตุการณ์และการแสดง',
+v('action'),
+'อารมณ์และการแสดง: '+(v('emotion')||'แสดงอารมณ์ให้สอดคล้องกับเหตุการณ์อย่างเป็นธรรมชาติ'),
+'',
+'4. บทพูด',
+v('dialogue'),
+'เริ่มบทพูดทันทีตั้งแต่ต้นฉาก ใช้ภาษาไทยตามบทที่กำหนด ออกเสียงชัดเจน กระชับ และพูดให้จบภายใน 10 วินาที ห้ามเพิ่มบทพูดที่เปลี่ยนความหมาย',
+'',
+'5. กล้องและภาพ',
+v('camera')||'ใช้ภาพแบบภาพยนตร์ จัดเฟรมให้เห็นสีหน้าและภาษากายของตัวละครอย่างชัดเจน',
+'',
+'6. เสียง',
+v('sound')||'เสียงบรรยากาศสมจริง ให้เสียงพูดชัดเจน ไม่ให้เสียงประกอบกลบคำพูด',
+'',
+'7. ข้อกำหนดเพิ่มเติม',
+v('lock')||'ไม่มีข้อความซ้อนบนภาพ ไม่มีคำบรรยาย ไม่มีโลโก้',
+'ภาพและการเคลื่อนไหวสมจริง เหตุการณ์ต่อเนื่อง ไม่ตัดข้ามโดยไม่มีเหตุผล รักษาความต่อเนื่องของตัวละครและสถานที่'
+].join('\n');
+document.getElementById('result').textContent=text;
 }
-
-function copyPrompt() {
-  const result = document.getElementById('result');
-  if (!result.value) {
-    alert('กรุณาสร้าง Prompt ก่อน');
-    return;
-  }
-  navigator.clipboard.writeText(result.value)
-    .then(() => alert('คัดลอกสำเร็จ'));
-}
-</script>
-</body>
-</html>
+function copyPrompt(){const t=document.getElementById('result').textContent;if(t==='Prompt ที่สร้างจะแสดงตรงนี้')return alert('กรุณาสร้าง Prompt ก่อน');if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>alert('คัดลอก Prompt แล้ว')).catch(()=>fallback(t))}else fallback(t)}
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('คัดลอก Prompt แล้ว')}
+</script></body></html>
