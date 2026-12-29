@@ -1,1 +1,110 @@
 
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Drama Studio</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f2f4f8;
+  padding: 25px;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+}
+h1 { color: #283c63; }
+label { display: block; margin-top: 15px; }
+input, select, textarea, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #284b8f;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+#result {
+  min-height: 150px;
+  background: #f5f5f5;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>AI Drama Studio</h1>
+<p>เครื่องมือสร้าง Prompt ละคร AI</p>
+
+<label>ชื่อเรื่องละคร</label>
+<input id="story" placeholder="เช่น ลูกสะใภ้หัวใจแกร่ง">
+
+<label>แนวละคร</label>
+<select id="genre">
+<option>ดราม่าครอบครัว</option>
+<option>อีสานหลอน</option>
+<option>ชีวิตชนบท</option>
+<option>ตลกอีสาน</option>
+</select>
+
+<label>ตัวละครหลัก</label>
+<input id="character" placeholder="เช่น ลำดวน">
+
+<label>สถานที่</label>
+<input id="place" placeholder="เช่น บ้านไม้กลางหมู่บ้าน">
+
+<button onclick="generate()">สร้าง Prompt</button>
+
+<label>ผลลัพธ์ Prompt</label>
+<textarea id="result" rows="9" readonly></textarea>
+
+<button onclick="copyPrompt()">คัดลอก Prompt</button>
+</main>
+
+<script>
+function generate() {
+  const story = document.getElementById('story').value;
+  const genre = document.getElementById('genre').value;
+  const character = document.getElementById('character').value;
+  const place = document.getElementById('place').value;
+
+  if (!story || !character || !place) {
+    alert('กรุณากรอกข้อมูลให้ครบ');
+    return;
+  }
+
+  document.getElementById('result').value =
+`ชื่อเรื่อง: ${story}
+แนวละคร: ${genre}
+ตัวละครหลัก: ${character}
+สถานที่: ${place}
+
+สร้างฉากละคร AI ความยาว 10 วินาที
+เน้นการแสดงที่สมจริง
+บทสนทนากระชับและชัดเจน
+รักษาความต่อเนื่องของตัวละคร`;
+}
+
+function copyPrompt() {
+  const result = document.getElementById('result');
+  if (!result.value) {
+    alert('กรุณาสร้าง Prompt ก่อน');
+    return;
+  }
+  navigator.clipboard.writeText(result.value)
+    .then(() => alert('คัดลอกสำเร็จ'));
+}
+</script>
+</body>
+</html>
